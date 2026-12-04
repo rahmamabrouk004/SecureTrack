@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: "../BACKEND"
+      dockerfile: Dockerfile
+    ports:
+      -  "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - PG_HOST=db
+      - PG_DATABASE=Equipment_BD
+      - PG_USERNAME=postgres
+      - PG_PASSWORD=xuaxf531
+
+  gestion-produit:
+    build:
+      context: "../gestion-produit"
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: xuaxf531
+      POSTGRES_DB: Equipment_BD
+    ports:
+      - "5435:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
